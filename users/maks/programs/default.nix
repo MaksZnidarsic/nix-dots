@@ -11,6 +11,7 @@
         libnotify
         ninja
         pandoc
+        wlsunset
         xdg-utils
         yt-dlp
         zip unzip
@@ -21,11 +22,12 @@
         tree-sitter
         typst
 
+        btop
         gimp
         libreoffice-qt # might add dependencies later (wiki)
         networkmanagerapplet
-        stremio-linux-shell
         qutebrowser
+        stremio-linux-shell
         transmission_4-qt
         vlc
     ];

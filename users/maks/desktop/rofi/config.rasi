@@ -7,6 +7,8 @@ configuration {
     combi-modes : [ drun, run ];
     disable-history : true;
 
+    matching : 'prefix';
+
     kb-element-next : 'Control+j,Tab';
     kb-element-prev : 'Control+k,Shift+Tab';
     // unset

@@ -3,7 +3,7 @@
 
 { config, lib, ... } : {
 
-    # .desktop files are in
+    # .desktop files are located in
     # /etc/profiles/per-user/<user>/share/applications
     # /run/current-system/sw/share/applications
     xdg.desktopEntries = {

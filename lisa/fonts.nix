@@ -5,7 +5,7 @@
 
     fonts = {
         packages = with pkgs; [
-            cm_unicode courier-prime nerd-fonts.ubuntu-mono
+            nerd-fonts.ubuntu-mono
         ];
         enableDefaultPackages = true;
 
