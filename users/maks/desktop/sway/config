@@ -38,8 +38,7 @@ bindsym $mod+F2 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
 bindsym $mod+F3 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
 bindsym $mod+F4 exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
-# TODO F5 to turn off keyboard lights
-
+bindsym $mod+F5 exec --no-startup-id $HOME/.config/sway/scripts/brightness keyboard
 bindsym $mod+F6 exec --no-startup-id $HOME/.config/sway/scripts/brightness decrease
 bindsym $mod+F7 exec --no-startup-id $HOME/.config/sway/scripts/brightness increase
 

@@ -13,5 +13,13 @@ function decrease() {
 }
 
 
+function keyboard_toggle() {
+    d=dell::kbd_backlight
+    current=$(brightnessctl --device=$d get)
+    brightnessctl --device=$d set $((1 - $current))
+}
+
+
 [ $1 = 'increase' ] && increase && exit
 [ $1 = 'decrease' ] && decrease && exit
+[ $1 = 'keyboard' ] && keyboard_toggle && exit
