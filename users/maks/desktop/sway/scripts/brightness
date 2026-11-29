@@ -16,7 +16,7 @@ function decrease() {
 function keyboard_toggle() {
     d=dell::kbd_backlight
     current=$(brightnessctl --device=$d get)
-    brightnessctl --device=$d set $((1 - $current))
+    brightnessctl --device=$d set $((($current + 1) % 3))
 }
 
 
