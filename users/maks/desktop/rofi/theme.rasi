@@ -10,15 +10,15 @@
 
     subtle : #808080;
 
-    color1 : #c5c2da;
-    color2 : #b198d9;
+    color1 : #d8bffe;
+    color2 : #b19ede;
     color3 : #67609f;
-    color4 : #ffff99;
-    color5 : #ff964f;
+    color4 : #f8f088;
+    color5 : #f7af41;
 
     ok : #a6e3a1;
     info : #b4cbf0;
-    warning : #ffff99;
+    warning : #f8f088;
     error : #ff746c;
 
     
@@ -30,7 +30,7 @@
 configuration {
     font : 'mono 13';
 
-    combi-display-format : '<span color="#c5c2da" font-size="12pt">{mode}</span> {text}';
+    combi-display-format : '<span color="#d8bffe" font-size="12pt">{mode}</span> {text}';
 
     drun-display-format : '{name} <span color="#808080" font-size="11pt" font-style="italic">{generic}</span>';
     drun-match-fields : [name, generic];
@@ -87,11 +87,11 @@ element {
 
 
 element-text {
-    highlight : bold #b198d9;
+    highlight : bold #b19ede;
 }
 
 
 element-text selected {
-    highlight : underline bold #b198d9;
+    highlight : underline bold #b19ede;
     text-color : @color3;
 }

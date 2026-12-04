@@ -8,9 +8,11 @@
         fastfetch
         ffmpeg
         file
+        jq
         libnotify
         ninja
         pandoc
+        pulseaudio 
         wlsunset
         xdg-utils
         yt-dlp
