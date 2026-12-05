@@ -11,7 +11,7 @@
     subtle : #808080;
 
     color1 : #d8bffe;
-    color2 : #b19ede;
+    color2 : #a998d8;
     color3 : #67609f;
     color4 : #f8f088;
     color5 : #f7af41;
@@ -30,7 +30,7 @@
 configuration {
     font : 'mono 13';
 
-    combi-display-format : '<span color="#d8bffe" font-size="12pt">{mode}</span> {text}';
+    combi-display-format : '<span color="#a998d8" font-size="12pt">{mode}</span> {text}';
 
     drun-display-format : '{name} <span color="#808080" font-size="11pt" font-style="italic">{generic}</span>';
     drun-match-fields : [name, generic];
@@ -87,11 +87,11 @@ element {
 
 
 element-text {
-    highlight : bold #b19ede;
+    highlight : bold #d8bffe;
 }
 
 
 element-text selected {
-    highlight : underline bold #b19ede;
+    highlight : underline bold #d8bffe;
     text-color : @color3;
 }

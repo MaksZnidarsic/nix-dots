@@ -98,7 +98,7 @@ corner_radius 4
 animation_duration_ms 200
 
 #                       border  background text    indicator child
-client.focused          #b19ede #b19ede    #ffffff #b19ede   #b19ede
+client.focused          #a998d8 #a998d8    #ffffff #a998d8   #a998d8
 client.focused_inactive #000000 #000000    #ffffff #000000   #000000
 client.unfocused        #000000 #000000    #ffffff #000000   #000000
 client.urgent           #ffff99 #ffff99    #ffffff #ffff99   #ffff99
