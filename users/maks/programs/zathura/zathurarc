@@ -1,12 +1,51 @@
 
 
 
-set guioptions "shv"
+#map i recolor
 
-set font "monospace normal 14"
+set selection-clipboard 'clipboard'
+set adjust-open 'width'
 
 
+#set guioptions 'shv'
 set statusbar-home-tilde true
+set font 'monospace normal 14'
 
 
-map i recolor
+
+set notification-error-bg       '#000000'
+set notification-error-fg       '#ff746c'
+set notification-warning-bg     '#000000'
+set notification-warning-fg     '#f8f088'
+set notification-bg             '#000000'
+set notification-fg             '#ffffff'
+
+set completion-bg               '#000000'
+set completion-fg               '#ffffff'
+set completion-group-bg         '#07060b'
+set completion-group-fg         '#ffffff'
+set completion-highlight-bg     '#000000'
+set completion-highlight-fg     '#a998d8'
+
+set index-bg                    '#000000'
+set index-fg                    '#ffffff'
+set index-active-bg             '#000000'
+set index-active-fg             '#a998d8'
+
+set inputbar-bg                 '#000000'
+set inputbar-fg                 '#ffffff'
+set statusbar-bg                '#000000'
+set statusbar-fg                '#ffffff'
+
+set highlight-color             '#a998d880'
+set highlight-active-color      '#f7af4180' # '#f8f08880'
+
+set default-bg                  '#000000'
+set default-fg                  '#ffffff'
+
+set render-loading              true
+set render-loading-fg           '#67609f'
+set render-loading-bg           '#a998d8'
+
+set recolor-lightcolor          '#ffffff'
+set recolor-darkcolor           '#000000'
