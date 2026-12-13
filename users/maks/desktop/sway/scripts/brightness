@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
 
 
+
 function increase() {
+    if [ "$(($(brightnessctl get) * 20))" -lt "$(brightnessctl max)" ]; then
+        brightnessctl set 5%; exit
+    fi
     brightnessctl set +5%
 }
 
 
 function decrease() {
-    if [ "$(($(brightnessctl get) * 20))" -gt "$(brightnessctl max)" ]; then
-        brightnessctl set 5%-;
+    if [ "$(($(brightnessctl get) * 20))" -le "$(brightnessctl max)" ]; then
+        brightnessctl set 1; exit
     fi
+    brightnessctl set 5%-
 }
 
 
