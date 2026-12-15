@@ -110,6 +110,9 @@ exec_always mako
 exec_always $HOME/.config/wallpaper/launch.sh
 exec_always $HOME/.config/eww/launch.sh
 
+# gamma adjust
+# TODO automatic location handling
+exec_always killall -q wlsunset .wlsunset-wrapped; wlsunset -t 4500 -T 6500 -l 48.85 -L 2.35
 
 # from /etc/sway/config.d/nixos.conf
 

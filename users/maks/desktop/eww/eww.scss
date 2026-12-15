@@ -95,7 +95,7 @@ $error : #ff746c;
   background-color : $ok;
 }
 
-.segment.active.full, .segment.active.muted {
+.segment.active.full, .segment.active.muted, .segment.active.muted.critical {
   background-color : $color3;
 }
 

@@ -6,7 +6,7 @@
     home.packages = with pkgs; [
         #swayfx
 
-        alsa-utils brightnessctl grim slurp wl-clipboard
+        alsa-utils brightnessctl grim slurp wl-clipboard wlsunset
     ];
 
     home.file.".config/sway/config".source = ./config;
