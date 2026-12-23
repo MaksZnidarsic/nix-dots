@@ -1,11 +1,11 @@
 
 
 
-{ config, lib, pkgs, ... } : {
+{ config, lib, pkgs, inputs, ... } : {
 
     programs.sway = {
         enable = true;
-        package = pkgs.swayfx;
+        package = pkgs.sway;
         extraPackages = with pkgs; lib.mkForce [
             slurp
         ];

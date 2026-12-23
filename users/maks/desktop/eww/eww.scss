@@ -48,6 +48,10 @@ $error : #ff746c;
   background-color : $color1;
 }
 
+.workspace.active.external {
+  background-color : $color2;
+}
+
 .workspace.focused {
   background-color : $color3;
 }

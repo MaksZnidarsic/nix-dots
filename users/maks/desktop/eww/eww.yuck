@@ -1,11 +1,15 @@
 
 
 
+(defvar internal-monitor 'eDP-1')
+(defvar external-monitor 'HDMI-A-1')
+
+
 ; bar
 
 
 (defwindow bar []
-  :monitor 0
+  :monitor 'eDP-1'
   :exclusive true
   :geometry (geometry
     :x '0'
@@ -41,7 +45,8 @@
     :orientation 'v'
     (for x in workspaces (button
       :onclick 'swaymsg workspace ${x.name}'
-      :class { 'workspace ' + ( x.focused ? 'focused' : x.active ? 'active' : '') }
+      :class { 'workspace ' + ( x.focused ? 'focused' : x.active ? 'active' : '')
+          + ' ' + (x.output == external-monitor ? 'external' : '') }
     ))
   )
 )
@@ -102,7 +107,7 @@
 
 
 (defwindow indicator []
-  :monitor 0
+  :monitor 'eDP-1'
   :stacking 'overlay'
   :geometry (geometry
     :x '-2'
@@ -138,7 +143,7 @@
 
 
 (defwindow telemetry
-  :monitor 0
+  :monitor 'eDP-1'
   :stacking 'overlay'
   :geometry (geometry
     :x '0'

@@ -24,6 +24,9 @@
             "text/html" = "org.qutebrowser.qutebrowser.desktop";
             "text/xml" = "org.qutebrowser.qutebrowser.desktop";
 
+            "video/matroska" = "vlc.desktop";
+            "video/mp4" = "vlc.desktop";
+
             "x-scheme-handler/http" = "org.qutebrowser.qutebrowser.desktop";
             "x-scheme-handler/https" = "org.qutebrowser.qutebrowser.desktop";
         };

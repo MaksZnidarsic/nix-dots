@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+ 
+internal="eDP-1"
+external="HDMI-A-1"
+
+name=$(swaymsg -t get_workspaces | jq -r '.[] | select(.focused).name')
+output=$(swaymsg -t get_workspaces | jq -r '.[] | select(.focused).output')
+
+[ "$output" == "$external" ] && swaymsg "move workspace to output $internal" && exit
+swaymsg "move workspace to output $external" 

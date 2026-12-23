@@ -1,18 +1,30 @@
 #!/usr/bin/env bash
 
 
-battery=/sys/class/power_supply/BAT0/
+battery=/sys/class/power_supply/BAT0
 capacity=$(cat $battery/capacity)
 battery_status=$(cat $battery/status)
 
 
 function state() {
-    [ $battery_status = Full ] && echo 'full' && exit
-    [ $battery_status = Charging ] && echo 'charging' && exit
-    [ $percent -le 5 ] && echo 'critical' && exit
-    [ $percent -le 15 ] && echo 'urgent' && exit
-    [ $percent -le 30 ] && echo 'warning' && exit
+    [ "$battery_status" = 'Full' ] && echo 'full' && return
+    [ "$battery_status" = 'Charging' ] && echo 'charging' && return
+    [ $capacity -le 5 ] && echo 'critical' && return
+    [ $capacity -le 15 ] && echo 'urgent' && return
+    [ $capacity -le 30 ] && echo 'warning' && return
     echo ''
 }
 
 echo \{\"capacity\":$capacity,\"state\":\"$(state)\"\}
+
+
+cache=$HOME/.config/eww/cache
+mkdir -p $cache
+[ -f "$cache/battery" ] || echo $capacity > $cache/battery
+
+prev_capacity=$(cat $cache/battery)
+[ $prev_capacity -gt 30 ] && [ $capacity -le 30 ] && notify-send "battery" "30%"
+[ $prev_capacity -gt 15 ] && [ $capacity -le 15 ] && notify-send -u critical "battery" "15%"
+[ $prev_capacity -gt 5 ] && [ $capacity -le 5 ] && notify-send -u critical "battery" "5%"
+
+echo $capacity > $cache/battery

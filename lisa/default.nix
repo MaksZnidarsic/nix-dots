@@ -15,6 +15,7 @@
         ./network.nix
         ./packages.nix
         ./power.nix
+        ./security.nix
         ./time.nix
         ./users.nix
     ];

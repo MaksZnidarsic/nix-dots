@@ -1,6 +1,17 @@
 
 
 
+set $internal eDP-1
+set $external HDMI-A-1
+
+
+# prevents mouse from jumping over
+output $internal position 0 0
+output $external position 10000 0
+
+focus_wrapping no
+
+
 input type:keyboard {
     xkb_layout si
 }
@@ -19,17 +30,24 @@ focus_follows_mouse no
 
 set $mod Mod1
 
+
+# common
+
+set $scripts $HOME/.config/sway/scripts
+
 set $term alacritty
 set $menu rofi -show combi
-
+set $browser qutebrowser
 
 bindsym $mod+Return exec $term
 bindsym $mod+d exec --no-startup-id $menu
 bindsym $mod+w exec --no-startup-id rofi -show window
-bindsym $mod+p exec qutebrowser
+bindsym $mod+p exec $browser
 
-bindsym $mod+s exec --no-startup-id $HOME/.config/sway/scripts/screenshot select
-bindsym $mod+F10 exec --no-startup-id $HOME/.config/sway/scripts/screenshot screen
+
+bindsym $mod+s exec --no-startup-id $scripts/screenshot select
+bindsym $mod+F10 exec --no-startup-id $scripts/screenshot screen
+
 
 bindsym $mod+c exec eww open --toggle telemetry
 
@@ -38,34 +56,54 @@ bindsym $mod+F2 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
 bindsym $mod+F3 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
 bindsym $mod+F4 exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
-bindsym $mod+F5 exec --no-startup-id $HOME/.config/sway/scripts/brightness keyboard
-bindsym $mod+F6 exec --no-startup-id $HOME/.config/sway/scripts/brightness decrease
-bindsym $mod+F7 exec --no-startup-id $HOME/.config/sway/scripts/brightness increase
+bindsym $mod+F5 exec --no-startup-id $scripts/brightness keyboard
+bindsym $mod+F6 exec --no-startup-id $scripts/brightness decrease
+bindsym $mod+F7 exec --no-startup-id $scripts/brightness increase
 
-bindsym $mod+q kill
+bindsym $mod+F9 exec --no-startup-id $scripts/toggle-hdmi-audio
+
+
+# sway
+
 bindsym $mod+Shift+r reload
 bindsym $mod+Shift+e exec sway exit
 
 
+# workspace stuff
+
+workspace 1 output $internal
+workspace 2 output $internal
+workspace 3 output $internal
+workspace 4 output $internal
+workspace 5 output $internal
+workspace 6 output $internal
+workspace 7 output $internal
+workspace 8 output $internal
+workspace 9 output $internal
+workspace 10 output $internal
+
+
+# dummy workspace to get desired multi monitor behaviour
+# TODO upgrade to swap to 11|12 when there is only one empty workspace on respective monitor
+workspace 11 output $internal
+workspace 12 output $external
+
+
+bindsym $mod+q kill
 bindsym $mod+f fullscreen toggle
 bindsym $mod+v split toggle
 bindsym $mod+a focus parent
-
-bindsym $mod+h focus left
-bindsym $mod+j focus down
-bindsym $mod+k focus up
-bindsym $mod+l focus right
-
-bindsym $mod+Shift+h move left
-bindsym $mod+Shift+j move down
-bindsym $mod+Shift+k move up
-bindsym $mod+Shift+l move right
 
 bindsym $mod+Ctrl+h resize shrink width 5 px or 5 ppt
 bindsym $mod+Ctrl+j resize shrink height 5 px or 5 ppt
 bindsym $mod+Ctrl+k resize grow height 5 px or 5 ppt
 bindsym $mod+Ctrl+l resize grow width 5 px or 5 ppt
 
+
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
 
 bindsym $mod+1 workspace number 1
 bindsym $mod+2 workspace number 2
@@ -78,6 +116,12 @@ bindsym $mod+8 workspace number 8
 bindsym $mod+9 workspace number 9
 bindsym $mod+0 workspace number 10
 
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
 bindsym $mod+Shift+1 move container to workspace number 1
 bindsym $mod+Shift+2 move container to workspace number 2
 bindsym $mod+Shift+3 move container to workspace number 3
@@ -89,22 +133,30 @@ bindsym $mod+Shift+8 move container to workspace number 8
 bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
 
+bindsym $mod+m exec --no-startup-id $scripts/toggle-workspace-output
+
+# visual
 
 default_border pixel 2
-
 gaps inner 3
-corner_radius 4
-
-animation_duration_ms 200
 
 #                       border  background text    indicator child
 client.focused          #a998d8 #a998d8    #ffffff #a998d8   #a998d8
 client.focused_inactive #000000 #000000    #ffffff #000000   #000000
 client.unfocused        #000000 #000000    #ffffff #000000   #000000
-client.urgent           #ffff99 #ffff99    #ffffff #ffff99   #ffff99
+client.urgent           #f8f088 #f8f088    #ffffff #f8f088   #f8f088
 client.placeholder      #000000 #000000    #ffffff #000000   #000000
 client.background       #ffffff
 
+
+# swayfx
+
+# animation_duration_ms 200
+
+
+# on load
+
+exec 'swaymsg workspace number 1'
 
 exec_always mako
 exec_always $HOME/.config/wallpaper/launch.sh
@@ -112,7 +164,8 @@ exec_always $HOME/.config/eww/launch.sh
 
 # gamma adjust
 # TODO automatic location handling
-exec_always killall -q wlsunset .wlsunset-wrapped; wlsunset -t 4500 -T 6500 -l 48.85 -L 2.35
+exec_always 'killall -q wlsunset .wlsunset-wrapped; wlsunset -t 4500 -T 6500 -l 48.85 -L 2.35'
+
 
 # from /etc/sway/config.d/nixos.conf
 

@@ -1,7 +1,7 @@
 
 
 
-{ pkgs, ... } : {
+{ pkgs, inputs, ... } : {
 
 
     # will consider making eww and sway their own repositories as

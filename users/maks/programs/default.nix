@@ -13,6 +13,8 @@
         ninja
         pandoc
         pulseaudio 
+        tldr
+        wayland-utils
         wlsunset
         xdg-utils
         yt-dlp
